@@ -1,16 +1,17 @@
 from fastapi import FastAPI
-from app.routers import auth_router
+
+from app.routers.auth_router import router as auth_router
 
 app = FastAPI(
-    title="Doctor Booking AI",
-    version="1.0.0"
+    title="MediAssist AI"
 )
 
-app.include_router(auth_router.router)
+app.include_router(auth_router)
 
 
 @app.get("/")
 def home():
+
     return {
-        "message": "Doctor Booking AI Running"
+        "message": "MediAssist AI is running"
     }
